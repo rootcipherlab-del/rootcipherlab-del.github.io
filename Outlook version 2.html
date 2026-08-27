@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outlook Web App</title>
+    <style>
+        /* Base Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f3f3f3;
+            overflow: hidden;
+        }
+
+        /* Split-screen Layout */
+        .login-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Left Decorative Brand Sidebar */
+        .sidebar {
+            background-color: #0072c6;
+            width: 218px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sidebar-logo {
+            width: 120px;
+            height: auto;
+        }
+
+        /* Right Side Form Content Wrapper */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            padding-left: 20%; /* Pushes the form to center slightly left */
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 360px;
+        }
+
+        /* Form Main Header Brand Presentation */
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .form-logo {
+            width: 76px;
+            height: auto;
+        }
+
+        .brand-text {
+            font-size: 46px;
+            font-weight: 300;
+            color: #0072c6;
+            letter-spacing: -0.5px;
+        }
+
+        /* Input Form Controls */
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 11px;
+            color: #666666;
+            margin-bottom: 4px;
+        }
+
+        .input-field {
+            width: 100%;
+            height: 32px;
+            padding: 4px 8px;
+            border: 1px solid #bababa;
+            background-color: #ffffff;
+            font-size: 14px;
+            color: #333333;
+            outline: none;
+        }
+
+        .input-field:focus {
+            border-color: #0072c6;
+        }
+
+        /* Sign-in Control Action styling */
+        .signin-action-wrapper {
+            margin-top: 28px;
+        }
+
+        .signin-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: none;
+            color: #0072c6;
+            font-size: 18px;
+            font-weight: 400;
+            cursor: pointer;
+            text-decoration: none;
+            padding: 4px 0;
+        }
+
+        .signin-button:hover {
+            color: #004b85;
+        }
+
+        .signin-icon {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        /* Responsive breakpoints handling mobile setups */
+        @media (max-width: 680px) {
+            .sidebar {
+                display: none; /* Safely drops the blue side bar layout on tiny mobile screens */
+            }
+            .main-content {
+                padding-left: 0;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        
+        <!-- Left Sidebar Layout Block -->
+        <div class="sidebar">
+            <!-- Sidebar Decorative White-Line Vector -->
+            <svg class="sidebar-logo" xmlns="http://w3.org" viewBox="0 0 114 100">
+                <path d="M0 18.6L43 11.7v75.1L0 79.9V18.6z" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M43 0l57 9.9v78.7l-57 9.9V0z" fill="#ffffff"/>
+                <path d="M54 30.4h11.6v3.7H54v-3.7zm0 5.5h11.6v3.7H54V35.9zm0 5.6h11.6v3.7H54v-3.7z" fill="#0072c6"/>
+                <path d="M9.6 41.7c0 4.2 3.4 7.6 7.6 7.6s7.6-3.4 7.6-7.6-3.4-7.6-7.6-7.6-7.6 3.4-7.6 7.6zm7.6 3.4c-1.9 0-3.4-1.5-3.4-3.4s1.5-3.4 3.4-3.4 3.4 1.5 3.4 3.4-1.5 3.4-3.4 3.4z" fill="#ffffff"/>
+            </svg>
+        </div>
+
+        <!-- Right Side Core Interaction Interface Section -->
+        <main class="main-content">
+            <div class="login-box">
+                
+                <!-- Main Login Inline Brand Layout Area -->
+                <header class="brand-header">
+                    <!-- Standard Outlook Vector Logo Block -->
+                    <svg class="form-logo" xmlns="http://w3.org" viewBox="0 0 100 87">
+                        <path d="M0 16.2L37.7 10.2v65.1L0 69.3V16.2z" fill="#005A9E"/>
+                        <path d="M37.7 0L87.7 8.7v68.1l-50 8.7V0z" fill="#106EBE"/>
+                        <path d="M47.7 26.5h10.2v3.2H47.7v-3.2zm0 4.8h10.2v3.2H47.7v-3.2zm0 4.9h10.2v3.2H47.7v-3.2z" fill="#FFF"/>
+                        <path d="M8.4 36.4c0 3.7 3 6.7 6.7 6.7s6.7-3 6.7-6.7-3-6.7-6.7-6.7-6.7 3-6.7 6.7zm6.7 3c-1.7 0-3-1.3-3-3s1.3-3 3-3 3 1.3 3 3-1.3 3-3 3z" fill="#FFF"/>
+                    </svg>
+                    <h1 class="brand-text">Outlook</h1>
+                </header>
+
+                <!-- Input Interface Parameters Form -->
+                <form action="#" method="POST" autocomplete="off">
+                    <div class="input-group">
+                        <label class="input-label" for="username">Domain\user name:</label>
+                        <input class="input-field" type="text" id="username" name="username" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="password">Password:</label>
+                        <input class="input-field" type="password" id="password" name="password" required>
+                    </div>
+
+                    <div class="signin-action-wrapper">
+                        <button type="submit" class="signin-button">
+                            <!-- Blue Arrow Interaction Icon Circle Button Graphic -->
+                            <svg class="signin-icon" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-4H8l4-4 4 4h-3v4z"/>
+                            </svg>
+                            <span>sign in</span>
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
